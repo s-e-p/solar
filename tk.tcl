@@ -8,6 +8,13 @@ namespace eval ::display {
 	const text	32
 	variable scale	1.0
 
+proc update-loc {lat lon} {
+	variable p
+
+	set-loc p $lat $lon
+	show-day
+}
+
 proc suntimes {rise set sunrise sunset sunlight} {
 	if {[string is integer $sunrise]} {
 		set sunrise	[clock format $sunrise -format {%I:%M:%S %P}]
@@ -54,12 +61,13 @@ proc show-time {} {
 		-format {%Z %Y-%m-%d %H:%M:%S}
 	]]
 
-	if {$day != $t(day) || $lat != $t(lat) || $lon != $t(lon)} {
+	if {$day != $t(day)} {
 		show-day
 	}
 }
 
 proc show-day {} {
+	variable p
 	variable t
 	variable date
 	variable loc
@@ -69,8 +77,8 @@ proc show-day {} {
 	variable lat
 	variable lon
 
-	array set t [day-info]
-	array set s [sun-info]
+	array set t [day-info p]
+	array set s [sun-info p]
 
 	set day $t(day)
 	set lat $t(lat)
@@ -124,10 +132,11 @@ proc set-scale {w h} {
 }
 
 proc tick {} {
+	variable p
 	variable t
 
 	set time [clock milliseconds]
-	array set t [time-info [expr {$time / 1000.0}]]
+	array set t [time-info p [expr {$time / 1000.0}]]
 	show-time
 
 	# calculate next utc second offset
@@ -136,7 +145,7 @@ proc tick {} {
 	# calculate next solar second offset
 	set solar	[expr {fmod($t(solar), 1.0)}]
 	set seconds	[expr {1.05 - fmod($solar * $t(seconds), 1.0)}]
-	set next	[solar-seconds $solar $seconds]
+	set next	[solar-seconds p $solar $seconds]
 	set tock	[expr {int($next * 1000.0)}]
 
 	# delay until whichever is next
@@ -145,6 +154,7 @@ proc tick {} {
 }}
 
 apply {{{lat +40.11206925115134} {lon -88.22634304261705}} {
+	variable p
 	variable t
 	variable text
 	variable label
@@ -154,8 +164,8 @@ apply {{{lat +40.11206925115134} {lon -88.22634304261705}} {
 	variable reqh
 	variable scale
 
-	set-init-loc $lat $lon
-	array set t [time-info [clock seconds]]
+	set-init-loc p $lat $lon
+	array set t [time-info p [clock seconds]]
 
 	show-day
 	show-time

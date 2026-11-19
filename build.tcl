@@ -8,5 +8,5 @@ apply {{outfile infile main dir args} {
 
 	zipfs lmkimg $outfile $files "" $infile
 }} solar.tkapp run.app tk.tcl solar pkgIndex.tcl solar.tcl\
-	functions.tcl params.tcl iers-2006.tcl\
-	orbital.tcl bracket.tcl dump.tcl
+	functions.tcl orbital.tcl bracket.tcl\
+	params.tcl iers-2006.tcl

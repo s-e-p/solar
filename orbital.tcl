@@ -10,10 +10,12 @@ namespace eval ::solar {
 # return time declination rate
 
 proc get-time {S noon lon rate} {
+	upvar p p
+
 	for {set i 0} {$i < 10} {incr i} {
 		set T		[expr {$noon + $S * $rate}]
 		set orbit	[orbit-position $T]
-		set ssl		[sun-position $orbit $T]
+		set ssl		[sun-position $T $orbit]
 		set delta	[expr {wrap($S + $lon - $ssl)}]
 		set adjust	[expr {$S - $delta}]
 
@@ -25,19 +27,16 @@ proc get-time {S noon lon rate} {
 		set lon		$ssl
 	}
 
-	list	$T [height $orbit] $rate
+	list	$T [height $orbit $p(obl)] $rate
 }
 
-# calculate the sun's location at T
-# return the Sub-Solar Location in cycles
-#
-proc sun-position {orbit T} {
-	expr {wrap([rotation $T] - [tilt $orbit])}
+proc sun-position {T orbit} {
+	upvar p p
+	expr {wrap([rotation $T] - [tilt $orbit $p(obl)])}
 }
 
 proc rotation T {
-	variable p
-
+	upvar p p
 	expr {wrap($p(W) + $T / $p(sidereal))}
 }
 
@@ -45,21 +44,16 @@ proc rotation T {
 # angle is in radians
 # return the result in cycles
 #
-proc tilt angle {
-	variable p
-
-	expr {radian(atan2(cos(rad($p(obl))) * sin($angle), cos($angle)))}
+proc tilt {orbit obl} {
+	expr {radian(atan2(cos(rad($obl)) * sin($orbit), cos($orbit)))}
 }
 
 # determine sun declination at given orbital position
+#
 # return as radians
 #
-proc height angle {
-	variable p
-
-	set obl		[expr {rad($p(obl))}]
-
-	expr {asin(sin($obl) * sin($angle))}
+proc height {orbit obl} {
+	expr {asin(sin(rad($obl)) * sin($orbit))}
 }
 
 #
@@ -68,12 +62,9 @@ proc height angle {
 #
 # return cycles
 #
-proc horizon {decl} {
-	variable p
-
-	set cross	[expr {(sin($p(hor)) - sin($p(lat))\
-				* sin($decl))\
-				/ (cos($p(lat)) * cos($decl))}]
+proc horizon {hor lat decl} {
+	set cross	[expr {(sin($hor) - sin($lat) * sin($decl))\
+				/ (cos($lat) * cos($decl))}]
 
 	# check for no intersection
 	# cross < -1 : always up - return +1.0 (cross = -1 returns 0.5)
@@ -90,7 +81,7 @@ proc horizon {decl} {
 # return result in radians from the sun
 #
 proc orbit-position T {
-	variable p
+	upvar p p
 
 # calculate current Mean Anomaly
 

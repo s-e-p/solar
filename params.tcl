@@ -41,30 +41,31 @@ namespace eval ::solar {
 # set location and initial bracket
 # default "now" to use the current time
 #
-proc set-init-loc {
+proc set-init-loc {pname
 		{lat 0.0}
 		{lon 0.0}
 		{utc now}
 		{planet earth}
 	} {
-	variable p
+	upvar 1 $pname	p
 
 	if {$utc eq "now"} {
 		set utc	[clock seconds]
 	}
 
 	reset-time $utc $planet
-	set-bracket 0 [expr {rad(degree($lat))}] [expr {-degree($lon)}]
+	lassign [new-loc $lat $lon] p(lat) p(lon)
+	set-bracket 0
 }
 
 #
 # recalculate parameters and reset the parameter array
 #
 proc reset-time {utc planet} {
-	variable p
+	upvar p p
 
 	array unset p
-	array set p	[params $utc $planet]
+	params $utc $planet
 }
 
 #
@@ -76,6 +77,8 @@ proc reset-time {utc planet} {
 # the time is more than 10 days different from the table
 #
 proc params {time {planet earth}} {
+	upvar p p
+
 	variable PARAMS
 	variable day
 	variable TT
@@ -86,6 +89,7 @@ proc params {time {planet earth}} {
 # in TT seconds, just there for documentation
 # UTC is offset from TAI to UTC, TT is offset from TAI to TT
 
+	array unset p
 	array set p	$PARAMS($planet)
 	set p(version)	$PARAMS(version)
 
@@ -127,8 +131,6 @@ proc params {time {planet earth}} {
 
 	set p(M0)	[expr {wrap($p(M0))}]
 	set p(W)	[expr {wrap($p(W))}]
-
-	array get p
 }
 
 # calculate a polynomial with given x
