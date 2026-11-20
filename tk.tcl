@@ -7,6 +7,7 @@ namespace eval ::display {
 	const label	38
 	const text	32
 	variable scale	1.0
+	variable offset	0
 
 proc update-loc {lat lon} {
 	variable p
@@ -29,11 +30,10 @@ proc suntimes {rise set sunrise sunset sunlight} {
 }
 
 proc hours seconds {
-	set hh [expr {$seconds / 3600.0}]
-	set mm [expr {fmod($hh, 1.0) * 60.0}]
-	set ss [expr {int(fmod($mm, 1.0) * 60.0)}]
-	set mm [expr {int($mm)}]
-	set hh [expr {int($hh)}]
+	set ss [expr {int($seconds) % 60}]
+	set hh [expr {int($seconds) / 60}]
+	set mm [expr {$hh % 60}]
+	set hh [expr {$hh / 60}]
 
 	format {%d:%.2d:%.2d} $hh $mm $ss
 }
@@ -44,9 +44,7 @@ proc show-time {} {
 	variable local
 	variable mean
 	variable utc
-	variable day
-	variable lat
-	variable lon
+	variable date
 
 	set time $t(time)
 	set local [format {%-35s} [clock format $t(utc)\
@@ -61,7 +59,7 @@ proc show-time {} {
 		-format {%Z %Y-%m-%d %H:%M:%S}
 	]]
 
-	if {$day != $t(day)} {
+	if {$date != $t(date)} {
 		show-day
 	}
 }
@@ -69,20 +67,14 @@ proc show-time {} {
 proc show-day {} {
 	variable p
 	variable t
-	variable date
 	variable loc
 	variable sun
 	variable noon
-	variable day
-	variable lat
-	variable lon
+	variable date
 
 	array set t [day-info p]
 	array set s [sun-info p]
 
-	set day $t(day)
-	set lat $t(lat)
-	set lon $t(lon)
 	set date $t(date)
 	set noon\
 	"[clock format $t(noon)\
@@ -134,8 +126,9 @@ proc set-scale {w h} {
 proc tick {} {
 	variable p
 	variable t
+	variable offset
 
-	set time [clock milliseconds]
+	set time [expr {[clock milliseconds] + $offset}]
 	array set t [time-info p [expr {$time / 1000.0}]]
 	show-time
 
