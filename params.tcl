@@ -53,19 +53,20 @@ proc set-init-loc {pname
 		set utc	[clock seconds]
 	}
 
-	reset-time $utc $planet
-	lassign [new-loc $lat $lon] p(lat) p(lon)
+	reset-time $utc $planet {*}[new-loc $lat $lon]
 	set-bracket 0
 }
 
 #
 # recalculate parameters and reset the parameter array
 #
-proc reset-time {utc planet} {
+proc reset-time {utc planet lat lon} {
 	upvar p p
 
 	array unset p
 	params $utc $planet
+	set p(lat)	$lat
+	set p(lon)	$lon
 }
 
 #
