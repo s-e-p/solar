@@ -27,33 +27,14 @@ proc get-time {S noon lon rate} {
 		set lon		$ssl
 	}
 
-	list	$T [height $orbit $p(obl)] $rate
+	list $T [expr {asin(sin(rad($p(obl))) * sin($orbit))}] $rate
 }
 
 proc sun-position {T orbit} {
 	upvar p p
-	expr {wrap([rotation $T] - [tilt $orbit $p(obl)])}
-}
-
-proc rotation T {
-	upvar p p
-	expr {wrap($p(W) + $T / $p(sidereal))}
-}
-
-# factor in the tilt to adjust the orbital position
-# angle is in radians
-# return the result in cycles
-#
-proc tilt {orbit obl} {
-	expr {radian(atan2(cos(rad($obl)) * sin($orbit), cos($orbit)))}
-}
-
-# determine sun declination at given orbital position
-#
-# return as radians
-#
-proc height {orbit obl} {
-	expr {asin(sin(rad($obl)) * sin($orbit))}
+	expr {wrap($p(W) + $T / $p(sidereal)\
+		- radian(atan2(cos(rad($p(obl))) * sin($orbit),\
+			cos($orbit))))}
 }
 
 #
