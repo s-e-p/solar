@@ -20,7 +20,7 @@ proc set-bracket T {
 
 	if {abs($T) > 10 * $day} {
 		set U [expr {$T + $p(epoch)}]
-		reset-time $U $p(planet)
+		reset-time $U $p(planet) $p(lat) $p(lon)
 		set T 0.0
 	}
 
@@ -128,8 +128,8 @@ proc day-info pname {
 
 	append loc "   " [format {%3d° %02d' %05.2f" %s} $ddd $mm $ss $dir]
 
-	set lat		[expr {deg($lat)}]
-	set lon		[expr {deg($lon)}]
+	set lat		[expr {cyc($lat)}]
+	set lon		[expr {cyc($lon)}]
 
 	dict create\
 		planet	$p(planet)\
@@ -147,12 +147,17 @@ proc day-info pname {
 #
 # find the sunrise/sunset from current bracket
 #
-proc sun-info {pname} {
+proc sun-info {pname {hor {}}} {
 	upvar 1 $pname	p
 	variable day
 
-	set Hn		[horizon $p(hor) $p(lat) $p(noond)]
-	if {$Hn < 0.0} {
+	if {$hor eq {}} {
+		set hor	$p(hor)
+	}
+
+	set H0	[horizon $hor $p(lat) $p(noond)]
+
+	if {$H0 < 0.0} {
 		set Hp		0.5
 		set sunrise	"no sun"
 		set riseT	$p(noon)
@@ -163,12 +168,8 @@ proc sun-info {pname} {
 		set setT	$p(noon)
 		set utcset	"down"
 	} else {
-		if {$Hn < 0.25} {
-			set Hp	$Hn
-		} else {
-			set Hp		[horizon $p(hor) $p(lat) $p(prevd)]
-			set Hn		[horizon $p(hor) $p(lat) $p(nextd)]
-		}
+		set Hp		[horizon $hor $p(lat) $p(prevd)]
+		set Hn		[horizon $hor $p(lat) $p(nextd)]
 
 		if {$Hp > 0.5} {
 			set Hp		0.0
@@ -176,13 +177,23 @@ proc sun-info {pname} {
 			set utcrise	"up"
 			set riseT	$p(prev)
 		} else {
+			if {$Hp < 0} {
+				set Hp	$H0
+			} else {
+				set avg		[expr {($H0 + $Hp) / 2.0}]
+				set Hp		[expr {((0.5 - $avg) * $H0\
+							+ $avg * $Hp) * 2.0}]
+			}
+
 			set riseT	[S-to-T [expr {-$Hp}]]
 			set Hp		[expr {0.5 - $Hp}]
 			set time	[expr {round($Hp * $day)}]
+
 			set sunrise	[clock format $time\
 						-format {%I:%M:%S %P}\
 						-timezone +0000
 					]
+
 			set utcrise	[expr {round($p(epoch) + $riseT)}]
 		}
 
@@ -192,13 +203,23 @@ proc sun-info {pname} {
 			set utcset	"up"
 			set setT	$p(next)
 		} else {
+			if {$Hn < 0} {
+				set Hn	$H0
+			} else {
+				set avg		[expr {($H0 + $Hn) / 2.0}]
+				set Hn		[expr {((0.5 - $avg) * $H0\
+							+ $avg * $Hn) * 2.0}]
+			}
+
 			set setT	[S-to-T $Hn]
 			set Hn		[expr {0.5 + $Hn}]
 			set time	[expr {round($Hn * $day)}]
+
 			set sunset	[clock format $time\
 						-format {%I:%M:%S %P}\
 						-timezone +0000
 					]
+
 			set utcset	[expr {round($p(epoch) + $setT)}]
 		}
 	}
