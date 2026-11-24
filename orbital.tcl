@@ -32,9 +32,8 @@ proc get-time {S noon lon rate} {
 
 proc sun-position {T orbit} {
 	upvar p p
-	expr {wrap($p(W) + $T / $p(sidereal)\
-		- radian(atan2(cos(rad($p(obl))) * sin($orbit),\
-			cos($orbit))))}
+	expr {wrap($p(W) + $T / $p(sidereal)
+		- radian(atan2(cos(rad($p(obl))) * sin($orbit), cos($orbit))))}
 }
 
 #
@@ -44,7 +43,7 @@ proc sun-position {T orbit} {
 # return cycles
 #
 proc horizon {hor lat decl} {
-	set cross	[expr {(sin($hor) - sin($lat) * sin($decl))\
+	set cross	[expr {(sin($hor) - sin($lat) * sin($decl))
 				/ (cos($lat) * cos($decl))}]
 
 	# check for no intersection
@@ -81,9 +80,7 @@ proc orbit-position T {
 	}
 
 # Return True Anomaly
-	expr {rad($p(peri)) +\
-		2.0 * atan2(\
-			sqrt(1.0 + $e) * sin($E / 2.0),\
-			sqrt(1.0 - $e) * cos($E / 2.0))}
+	expr {rad($p(peri)) + 2.0 * atan2(sqrt(1.0 + $e) * sin($E / 2.0),
+		sqrt(1.0 - $e) * cos($E / 2.0))}
 
 }}

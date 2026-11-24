@@ -90,7 +90,7 @@ proc show-cycle v {
 	format {%f} [expr {wrap($v) * 360.0}]
 }
 
-# value is in radians, conver to degrees
+# value is in radians, convert to degrees
 proc show-radian v {
 	format {%f} [expr {cyc(radian($v))}]
 }
@@ -122,8 +122,11 @@ proc dump {{pname p}} {
 		prev	offset
 		noon	delta
 		next	offset
+		prevd	radian
+		noond	radian
+		nextd	radian
 		rate	time
-		lat	cycle
+		lat	radian
 		lon	cycle
 	} {
 		if {[info exists p($name)]} {

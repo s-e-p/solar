@@ -39,7 +39,7 @@ namespace eval ::solar {
 			]\
 		W	[list\
 				[expr {0.7790572732640 + $Woff}]\
-				[expr {1.00273781191135448 * $JCentury\
+				[expr {1.00273781191135448 * $JCentury
 					+ $Wrate}]\
 				[expr {degree(0,0,+1.3915817)}]\
 				[expr {degree(0,0,-0.00000044)}]\

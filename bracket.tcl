@@ -181,7 +181,7 @@ proc sun-info {pname {hor {}}} {
 				set Hp	$H0
 			} else {
 				set avg		[expr {($H0 + $Hp) / 2.0}]
-				set Hp		[expr {((0.5 - $avg) * $H0\
+				set Hp		[expr {((0.5 - $avg) * $H0
 							+ $avg * $Hp) * 2.0}]
 			}
 
@@ -207,7 +207,7 @@ proc sun-info {pname {hor {}}} {
 				set Hn	$H0
 			} else {
 				set avg		[expr {($H0 + $Hn) / 2.0}]
-				set Hn		[expr {((0.5 - $avg) * $H0\
+				set Hn		[expr {((0.5 - $avg) * $H0
 							+ $avg * $Hn) * 2.0}]
 			}
 
@@ -264,7 +264,7 @@ proc time-info {pname utc} {
 proc S-to-T S {
 	upvar p p
 
-	set rate [expr {2.0 * ($S < 0 ?\
+	set rate [expr {2.0 * ($S < 0 ?
 		$p(noon) - $p(prev) : $p(next) - $p(noon))}]
 
 	expr {$p(noon) + $S * $rate}
@@ -276,7 +276,7 @@ proc S-to-T S {
 proc T-to-S T {
 	upvar p p
 
-	set rate [expr {2.0 * ($T < $p(noon) ?\
+	set rate [expr {2.0 * ($T < $p(noon) ?
 		$p(noon) - $p(prev) : $p(next) - $p(noon))}]
 
 	expr {($T - $p(noon)) / $rate}
