@@ -14,30 +14,29 @@ Note:	utc time received can be float
 
 	utc times are Unix seconds
 
-	day-info and sun-info return information based on the last
-	queried time. time-info (which includes day-info already),
-	get-solar, get-utc, set-loc, and set-init-loc can affect the
-	values.  staying within the same midnight-to-midnight boundary
-	with the same lat/lon will return the same information.
+	day-info and sun-info return information based on the last queried
+	time. time-info, get-solar, get-utc, set-loc, and set-init-loc can
+	affect the values.  staying within the same midnight-to-midnight
+	boundary with the same lat/lon will return the same information.
 
-	all routines pass pname, the name of an array that holds the
+	all routines pass param, the name of an array that holds the
 	current orbital information.
 
-set-init-loc pname lat lon utc
+set-init-loc param lat lon utc
 	initialize the library with the specified latitude and longitude
 	and an initial utc time value.	lat and lon default to 0.0,
 	utc defaults to "now" (which will get the current time).
 
-set-loc pname lat lon
+set-loc param lat lon
 	set the location, which can change the values from day-info
 	and sun-info
 
-get-utc pname solar
-get-solar pname utc
+get-utc param solar
+get-solar param utc
 	convert a time value from solar to utc or utc to solar.  Can change
 	the values returned by day-info and sun-info.
 
-solar-seconds pname solar seconds
+solar-seconds param solar seconds
 	calculate the number of utc seconds for solar seconds at a given
 	solar fraction.  seconds should be small, staying (mostly) within the
 	last queried time period.
@@ -46,7 +45,7 @@ solar-seconds pname solar seconds
 	day number is not verified, and does not change the last queried
 	time period.
 
-time-info pname utc
+time-info param utc
 	returns a dict with information specific to a particular instant
 	in time.  The most convenient way of using it is to use
 	`array set t [time-info $utc]`
@@ -58,7 +57,7 @@ time-info pname utc
 
 	date and time are formatted as {%Y-%m-%d} and {%I:%M:%S %p}
 
-day-info pname
+day-info param
 	returns information from the last queried time.
 	This array is included in the array returned by time-info.
 	The fields from day-info are:
@@ -73,7 +72,7 @@ day-info pname
 	rate	seconds per solar day (varies throughout the year)
 	seconds	seconds per day for display purposes (always 86400.0)
 
-sun-info pname
+sun-info param
 	returns sunrise and sunset information for the last queried time
 
 	sunrise	fraction of a solar day for sunrise [0 .. 0.5] see note
@@ -93,7 +92,7 @@ sun-info pname
 	sunlight times will show the full solar day when the sun is up all
 	day and will show zero when the sun never rises.
 
-dump	?pname?
+dump	?param?
 	a utility/debugging routine that will print the currently loaded
 	parameter table.  There are also several show- routines available
-	for convenience.  pname defaults to p.
+	for convenience.  param defaults to p.
