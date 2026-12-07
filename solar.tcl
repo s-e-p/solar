@@ -8,7 +8,7 @@ apply {args {
 namespace eval ::solar {
 	namespace export set-init-loc set-loc dump
 	namespace export get-utc get-solar solar-seconds
-	namespace export day-info sun-info time-info get-tz
+	namespace export day-info sun-info time-info
 }
 
 package provide solar 1.0
