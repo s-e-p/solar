@@ -9,10 +9,10 @@ namespace eval ::display {
 	variable scale	1.0
 	variable offset	0
 
-proc update-loc {lat lon} {
+proc update-loc loc {
 	variable p
 
-	set-loc p $lat $lon
+	set-loc p $loc
 	show-day
 }
 
@@ -146,7 +146,7 @@ proc tick {} {
 	after $msec ::display::tick
 }}
 
-apply {{{lat +40.11206925115134} {lon -88.22634304261705}} {
+apply {{{loc {+40.11206925115134 -88.22634304261705}}} {
 	variable p
 	variable t
 	variable text
@@ -157,7 +157,7 @@ apply {{{lat +40.11206925115134} {lon -88.22634304261705}} {
 	variable reqh
 	variable scale
 
-	set-init-loc p $lat $lon
+	set-init-loc p $loc
 	array set t [time-info p [clock seconds]]
 
 	show-day

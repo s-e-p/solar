@@ -20,7 +20,7 @@ proc set-bracket T {
 
 	if {abs($T) > 10 * $day} {
 		set U [expr {$T + $p(epoch)}]
-		reset-time $U $p(planet) $p(lat) $p(lon)
+		reset-time $U [list $p(lat) $p(lon)] $p(planet)
 		set T 0.0
 	}
 
@@ -39,16 +39,17 @@ proc set-bracket T {
 
 # set lat/lon in degrees
 #
-proc set-loc {param lat lon} {
+proc set-loc {param loc} {
 	upvar 1 $param	p
 
-	lassign [new-loc $lat $lon] p(lat) p(lon)
+	lassign [new-loc $loc] p(lat) p(lon)
 	set-bracket $p(noon)
 }
 
 # change degrees to internal format: lat = radians, lon = negative cycle
 #
-proc new-loc {lat lon} {
+proc new-loc loc {
+	lassign $loc lat lon
 	list [expr {rad(wrap(degree($lat)))}] [expr {wrap(-degree($lon))}]
 }
 

@@ -22,12 +22,13 @@ Note:	utc time received can be float
 	all routines pass param, the name of an array that holds the
 	current orbital information.
 
-set-init-loc param lat lon utc
+set-init-loc param {lat lon} utc planet
 	initialize the library with the specified latitude and longitude
-	and an initial utc time value.	lat and lon default to 0.0,
-	utc defaults to "now" (which will get the current time).
+	and an initial utc time value.	lat and lon default to 0.0
+	utc defaults to "now" (which will get the current time)
+	planet defaults to "earth"
 
-set-loc param lat lon
+set-loc param {lat lon}
 	set the location, which can change the values from day-info
 	and sun-info
 

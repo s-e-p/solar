@@ -42,8 +42,7 @@ namespace eval ::solar {
 # default "now" to use the current time
 #
 proc set-init-loc {param
-		{lat 0.0}
-		{lon 0.0}
+		{loc {0.0 0.0}}
 		{utc now}
 		{planet earth}
 	} {
@@ -53,20 +52,19 @@ proc set-init-loc {param
 		set utc	[clock seconds]
 	}
 
-	reset-time $utc $planet {*}[new-loc $lat $lon]
+	reset-time $utc [new-loc $loc] $planet
 	set-bracket 0
 }
 
 #
 # recalculate parameters and reset the parameter array
 #
-proc reset-time {utc planet lat lon} {
+proc reset-time {utc loc planet} {
 	upvar p p
 
 	array unset p
 	params $utc $planet
-	set p(lat)	$lat
-	set p(lon)	$lon
+	lassign $loc p(lat) p(lon)
 }
 
 #

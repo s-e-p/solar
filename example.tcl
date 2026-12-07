@@ -15,12 +15,11 @@ proc ::solar::show-time v {
 	format {%s%.2d:%.2d:%06.3f} $sign $hours $minutes $seconds
 }
 
-apply {{{lat	+40.11206925115134}
-	{lon	-88.22634304261705}
+apply {{{loc	{+40.11206925115134 -88.22634304261705}}
 	{time now}
 	{planet earth}} {
 
-	set-init-loc p $lat $lon [clock scan $time] $planet
+	set-init-loc p $loc [clock scan $time] $planet
 
 	puts $p(version)
 	puts [clock format $p(epoch) -timezone UTC]
