@@ -39,8 +39,8 @@ proc set-bracket T {
 
 # set lat/lon in degrees
 #
-proc set-loc {pname lat lon} {
-	upvar 1 $pname	p
+proc set-loc {param lat lon} {
+	upvar 1 $param	p
 
 	lassign [new-loc $lat $lon] p(lat) p(lon)
 	set-bracket $p(noon)
@@ -54,8 +54,8 @@ proc new-loc {lat lon} {
 
 # convert utc time to solar
 #
-proc get-solar {pname utc} {
-	upvar 1 $pname	p
+proc get-solar {param utc} {
+	upvar 1 $param	p
 
 	set T	[expr {$utc - $p(epoch)}]
 
@@ -72,8 +72,8 @@ proc get-solar {pname utc} {
 
 # convert the solar time to utc
 #
-proc get-utc {pname solar} {
-	upvar 1 $pname	p
+proc get-utc {param solar} {
+	upvar 1 $param	p
 
 	set T	[expr {$solar * $p(msd) - $p(epoch)}]
 
@@ -91,8 +91,8 @@ proc get-utc {pname solar} {
 # (i.e. stays mostly within the bracket)
 # this will be approximately $seconds * $t(rate) / $t(msd)
 #
-proc solar-seconds {pname solar seconds} {
-	upvar 1 $pname	p
+proc solar-seconds {param solar seconds} {
+	upvar 1 $param	p
 	variable day
 
 	set S [expr {fmod($solar, 1.0) - 0.5}]
@@ -102,8 +102,8 @@ proc solar-seconds {pname solar seconds} {
 #
 # return array of current bracket values
 #
-proc day-info pname {
-	upvar 1 $pname	p
+proc day-info param {
+	upvar 1 $param	p
 	variable day
 	const round	[expr {60.0 * 60.0 * 100.0}]
 
@@ -147,8 +147,8 @@ proc day-info pname {
 #
 # find the sunrise/sunset from current bracket
 #
-proc sun-info {pname {hor {}}} {
-	upvar 1 $pname	p
+proc sun-info {param {hor {}}} {
+	upvar 1 $param	p
 	variable day
 
 	if {$hor eq {}} {
@@ -237,8 +237,8 @@ proc sun-info {pname {hor {}}} {
 #
 # return an array of values for the specified utc time
 #
-proc time-info {pname utc} {
-	upvar 1 $pname p
+proc time-info {param utc} {
+	upvar 1 $param p
 	variable day
 
 	set solar	[get-solar p $utc]

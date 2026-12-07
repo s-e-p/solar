@@ -100,8 +100,8 @@ proc show-frac v {
 	format {%f} [expr {wrap($v)}]
 }
 
-proc dump {{pname p}} {
-	upvar $pname p
+proc dump {{param p}} {
+	upvar $param p
 
 	foreach {name conv} {
 		version	string

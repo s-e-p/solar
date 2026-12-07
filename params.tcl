@@ -41,13 +41,13 @@ namespace eval ::solar {
 # set location and initial bracket
 # default "now" to use the current time
 #
-proc set-init-loc {pname
+proc set-init-loc {param
 		{lat 0.0}
 		{lon 0.0}
 		{utc now}
 		{planet earth}
 	} {
-	upvar 1 $pname	p
+	upvar 1 $param	p
 
 	if {$utc eq "now"} {
 		set utc	[clock seconds]
