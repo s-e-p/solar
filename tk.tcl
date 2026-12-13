@@ -146,7 +146,7 @@ proc tick {} {
 	after $msec ::display::tick
 }}
 
-apply {{{loc {+40.11206925115134 -88.22634304261705}}} {
+apply {{{lat +40.11206925115134} {lon -88.22634304261705}} {
 	variable p
 	variable t
 	variable text
@@ -157,7 +157,7 @@ apply {{{loc {+40.11206925115134 -88.22634304261705}}} {
 	variable reqh
 	variable scale
 
-	set-init-loc p $loc
+	set-init-loc p [list $lat $lon]
 	array set t [time-info p [clock seconds]]
 
 	show-day
